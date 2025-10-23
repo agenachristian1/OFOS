@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - SliceUp Pizza</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #ff4500;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo img {
+            border-radius: 50%;
+            border: 3px solid #f2cdb9;
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        .logo-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #28a745;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-tab.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ffd700;
+            color: #333;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .my-orders-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .my-orders-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .my-orders-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #ff4500;
+            text-align: center;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .menu-item p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff4500;
+        }
+
+        .add-to-cart-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #e03e00;
+        }
+
+        /* Orders Section */
+        .orders-container {
+            margin-top: 20px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .order-date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-preparing {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+
+        .status-out-for-delivery {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .order-items {
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .order-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            min-width: 140px;
+            color: #555;
+        }
+
+        .detail-value {
+            flex: 1;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        /* NEW: Order Actions Styles */
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .track-order-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .track-order-btn:hover {
+            background-color: #e03e00;
+        }
+
+        .view-details-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .view-details-btn:hover {
+            background-color: #5a6268;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-title {
+            font-size: 22px;
+            color: #333;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #ff4500;
+            font-weight: bold;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .cart-item-quantity {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-item {
+            color: #ff4500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .checkout-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+
+        .checkout-btn:hover {
+            background-color: #e03e00;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        /* Address Modal */
+        .address-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .address-modal.active {
+            display: flex;
+        }
+
+        .address-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .address-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .address-title {
+            font-size: 22px;
+            color: #333;
+        }
+
+        .close-address {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .order-summary {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .order-summary h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .address-form {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .continue-payment-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+
+        .continue-payment-btn:hover {
+            background-color: #e03e00;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .payment-modal.active {
+            display: flex;
+        }
+
+        .payment-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-title {
+            font-size: 22px;
+            color: #333;
+        }
+
+        .close-payment {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .payment-methods {
+            margin-bottom: 25px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .payment-method.selected {
+            border-color: #ff4500;
+            background-color: #fff5f0;
+        }
+
+        .payment-method:hover {
+            border-color: #ff4500;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: #666;
+        }
+
+        .payment-details {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .payment-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .payment-form {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        .confirm-payment-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+
+        .confirm-payment-btn:hover {
+            background-color: #e03e00;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1300;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-icon {
+            font-size: 64px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .order-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .order-info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .order-info-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .order-info-value {
+            color: #333;
+        }
+
+        .success-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .view-orders-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 1;
+        }
+
+        .view-orders-btn:hover {
+            background-color: #e03e00;
+        }
+
+        .continue-shopping-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 1;
+        }
+
+        .continue-shopping-btn:hover {
+            background-color: #5a6268;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideInRight 0.3s, slideOutRight 0.3s 2.7s;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); }
+            to { transform: translateX(100%); }
+        }
+
+        /* Enhanced styling for Track Order section */
+        .track-order-container {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .order-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .order-search input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .order-search button {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .order-search button:hover {
+            background-color: #e03e00;
+        }
+
+        .tracking-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .tracking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tracking-id {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .tracking-status {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff4500;
+        }
+
+        .tracking-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tracking-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tracking-step.completed .step-icon {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .step-details {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .step-description {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Styling for Browse Pizzas section */
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .filter-search {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .filter-dropdown {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .pizza-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .pizza-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .pizza-details {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .pizza-details h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .pizza-details p {
+            color: #ff4500;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #e03e00;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .nav-tabs {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-actions {
+                order: 2;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .menu-grid,
+            .pizza-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .menu-item-content,
+            .pizza-details {
+                padding: 10px;
+            }
+
+            .menu-item h3,
+            .pizza-details h3 {
+                font-size: 14px;
+            }
+
+            .menu-item p,
+            .pizza-details p {
+                font-size: 12px;
+            }
+
+            .add-to-cart-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .menu-item img,
+            .pizza-card .pizza-image {
+                height: 100px;
+            }
+
+            .price {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .menu-grid,
+            .pizza-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .menu-item img,
+            .pizza-card .pizza-image {
+                height: 80px;
+            }
+
+            .menu-item-content,
+            .pizza-details {
+                padding: 6px;
+            }
+
+            .menu-item h3,
+            .pizza-details h3 {
+                font-size: 12px;
+            }
+
+            .menu-item p,
+            .pizza-details p {
+                font-size: 10px;
+            }
+
+            .add-to-cart-btn {
+                padding: 4px 10px;
+                font-size: 10px;
+            }
+
+            .price {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo">
+            <span>SliceUp</span>
+            <span class="logo-indicator" title="Status: Active"></span>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="menu">Menu</button>
+            <button class="nav-tab" data-tab="track-order">Track Order</button>
+            <button class="nav-tab" data-tab="browse-pizzas">Browse Pizzas</button>
+        </div>
+        
+        <div class="header-actions">
+            <button class="my-orders-btn" id="myOrdersBtn">
+                <i class="fas fa-clipboard-list"></i>
+                My Orders
+            </button>
+            <button class="cart-btn" id="cartButton">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Menu Section -->
+        <section id="menu" class="section active">
+            <h2 class="section-title">Our Delicious Pizzas</h2>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="section">
+            <h2 class="section-title">My Orders</h2>
+            <div class="orders-container" id="ordersContainer">
+                <!-- Orders will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Track Order Section -->
+        <section id="track-order" class="section">
+            <h2 class="section-title">Track Your Order</h2>
+            <div class="track-order-container">
+                <div class="order-search">
+                    <input type="text" id="orderSearch" placeholder="Enter your order ID">
+                    <button id="searchOrderBtn">Track Order</button>
+                </div>
+                <div id="trackingResult">
+                    <!-- Tracking information will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse Pizzas Section -->
+        <section id="browse-pizzas" class="section">
+            <h2 class="section-title">Browse Pizzas</h2>
+            <div class="filter-container">
+                <input type="text" id="pizzaSearch" class="filter-search" placeholder="Search for pizzas...">
+                <select id="pizzaFilter" class="filter-dropdown">
+                    <option value="all">All</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="non-vegetarian">Non-Vegetarian</option>
+                    <option value="cheese">Cheese Lovers</option>
+                </select>
+            </div>
+            <div class="pizza-grid" id="pizzaGrid">
+                <!-- Pizzas will be dynamically loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 class="cart-title">Your Cart</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically loaded here -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₱0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="address-modal" id="addressModal">
+        <div class="address-content">
+            <div class="address-header">
+                <h3 class="address-title">Delivery Address</h3>
+                <button class="close-address" id="closeAddress">&times;</button>
+            </div>
+            
+            <div class="order-summary">
+                <h4>Order Summary</h4>
+                <div id="addressOrderItems">
+                    <!-- Order items will be dynamically loaded here -->
+                </div>
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span id="addressOrderTotal">₱0.00</span>
+                </div>
+            </div>
+            
+            <form class="address-form" id="addressForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number *</label>
+                    <input type="tel" id="phoneNumber" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="streetAddress">Street Address *</label>
+                    <input type="text" id="streetAddress" placeholder="House/Unit No., Street Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="barangay">Barangay *</label>
+                    <input type="text" id="barangay" placeholder="Enter your barangay" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City/Municipality *</label>
+                        <input type="text" id="city" placeholder="Enter your city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="province">Province *</label>
+                        <input type="text" id="province" placeholder="Enter your province" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="zipCode">ZIP Code *</label>
+                    <input type="text" id="zipCode" placeholder="Enter ZIP code" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryInstructions">Delivery Instructions (Optional)</label>
+                    <textarea id="deliveryInstructions" placeholder="Any special instructions for delivery"></textarea>
+                </div>
+            </form>
+            
+            <button class="continue-payment-btn" id="continuePaymentBtn">Continue to Payment</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3 class="payment-title">Select Payment Method</h3>
+                <button class="close-payment" id="closePayment">&times;</button>
+            </div>
+            
+            <div class="order-summary">
+                <h4>Order Summary</h4>
+                <div id="paymentOrderItems">
+                    <!-- Order items will be dynamically loaded here -->
+                </div>
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span id="paymentOrderTotal">₱0.00</span>
+                </div>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-method" data-method="cash">
+                    <div class="payment-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-name">Cash on Delivery</div>
+                        <div class="payment-desc">Pay with cash when your order arrives</div>
+                    </div>
+                </div>
+                
+                <div class="payment-method" data-method="card">
+                    <div class="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-name">Credit/Debit Card</div>
+                        <div class="payment-desc">Pay securely with your card</div>
+                    </div>
+                </div>
+                
+                <div class="payment-method" data-method="gcash">
+                    <div class="payment-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-name">GCash</div>
+                        <div class="payment-desc">Pay using your GCash wallet</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Credit Card Form -->
+            <div class="payment-form" id="cardForm">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+            </div>
+            
+            <!-- GCash Form -->
+            <div class="payment-form" id="gcashForm">
+                <div class="form-group">
+                    <label for="gcashNumber">GCash Mobile Number</label>
+                    <input type="text" id="gcashNumber" placeholder="09XX XXX XXXX" maxlength="11">
+                </div>
+                <div class="form-group">
+                    <label for="gcashName">Account Name</label>
+                    <input type="text" id="gcashName" placeholder="As registered in GCash">
+                </div>
+            </div>
+            
+            <button class="confirm-payment-btn" id="confirmPaymentBtn">Confirm Payment</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="success-title">Order Placed Successfully!</h2>
+            <p class="success-message">Thank you for your order! Your pizza is being prepared and will be delivered soon.</p>
+            
+            <div class="order-info" id="successOrderInfo">
+                <!-- Order details will be dynamically loaded here -->
+            </div>
+            
+            <div class="success-buttons">
+                <button class="view-orders-btn" id="viewOrdersBtn">View My Orders</button>
+                <button class="continue-shopping-btn" id="continueShoppingBtn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data - In a real app, this would come from a backend
+        const menuItems = [
+            {
+                id: 1,
+                name: "Margherita Pizza",
+                description: "A classic delight with fresh tomatoes, mozzarella, and basil.",
+                price: 299,
+                image: "margharita1.jpg"
+            },
+            {
+                id: 2,
+                name: "Pepperoni Pizza",
+                description: "Loaded with pepperoni and cheese for a savory treat.",
+                price: 349,
+                image: "pepperoni.jpg"
+            },
+            {
+                id: 3,
+                name: "Veggie Supreme",
+                description: "A healthy choice with bell peppers, olives, and onions.",
+                price: 329,
+                image: "Veggie-Supreme.png"
+            },
+            {
+                id: 4,
+                name: "BBQ Chicken Pizza",
+                description: "Grilled chicken, BBQ sauce, and red onions for a smoky flavor.",
+                price: 379,
+                image: "bbq-chicken-pizza.jpg"
+            },
+            {
+                id: 5,
+                name: "Hawaiian Pizza",
+                description: "Ham and pineapple for a sweet and savory combination.",
+                price: 359,
+                image: "hawaiian.jpg"
+            },
+            {
+                id: 6,
+                name: "Four Cheese Pizza",
+                description: "A rich blend of mozzarella, cheddar, parmesan, and gouda.",
+                price: 389,
+                image: "four-cheese.jpg"
+            }
+        ];
+
+        // Sample pizza data
+        const pizzas = [
+            { id: 1, name: "Margherita Pizza", category: "vegetarian", price: 299, image: "margharita.jpg" },
+            { id: 2, name: "Pepperoni Pizza", category: "non-vegetarian", price: 349, image: "pepperoni.jpg" },
+            { id: 3, name: "Veggie Supreme", category: "vegetarian", price: 329, image: "veggie-supreme.jpg" },
+            { id: 4, name: "BBQ Chicken Pizza", category: "non-vegetarian", price: 379, image: "bbq-chicken.jpg" },
+            { id: 5, name: "Four Cheese Pizza", category: "cheese", price: 389, image: "four-cheese.jpg" },
+        ];
+
+        // Initialize cart and orders from localStorage or set defaults
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let currentAddress = {};
+        let latestOrder = null;
+
+        // DOM Elements
+        const menuGrid = document.getElementById('menuGrid');
+        const ordersContainer = document.getElementById('ordersContainer');
+        const trackingResult = document.getElementById('trackingResult');
+        const cartModal = document.getElementById('cartModal');
+        const cartButton = document.getElementById('cartButton');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartCount = document.querySelector('.cart-count');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.section');
+        const orderSearch = document.getElementById('orderSearch');
+        const searchOrderBtn = document.getElementById('searchOrderBtn');
+        const myOrdersBtn = document.getElementById('myOrdersBtn');
+        
+        // Address modal elements
+        const addressModal = document.getElementById('addressModal');
+        const closeAddress = document.getElementById('closeAddress');
+        const addressOrderItems = document.getElementById('addressOrderItems');
+        const addressOrderTotal = document.getElementById('addressOrderTotal');
+        const addressForm = document.getElementById('addressForm');
+        const continuePaymentBtn = document.getElementById('continuePaymentBtn');
+        
+        // Payment modal elements
+        const paymentModal = document.getElementById('paymentModal');
+        const closePayment = document.getElementById('closePayment');
+        const paymentOrderItems = document.getElementById('paymentOrderItems');
+        const paymentOrderTotal = document.getElementById('paymentOrderTotal');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const paymentForms = document.querySelectorAll('.payment-form');
+        const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+        
+        // Success modal elements
+        const successModal = document.getElementById('successModal');
+        const successOrderInfo = document.getElementById('successOrderInfo');
+        const viewOrdersBtn = document.getElementById('viewOrdersBtn');
+        const continueShoppingBtn = document.getElementById('continueShoppingBtn');
+
+        // Browse Pizzas elements
+        const pizzaGrid = document.getElementById('pizzaGrid');
+        const pizzaFilter = document.getElementById('pizzaFilter');
+        const pizzaSearch = document.getElementById('pizzaSearch');
+
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenu();
+            renderOrders();
+            updateCartCount();
+            renderPizzas('all', '');
+            
+            // Check if user is logged in
+            const activeUser = JSON.parse(localStorage.getItem('activeUser'));
+            if (!activeUser || activeUser.role !== 'Customer') {
+                alert('Please log in as a customer to access this page.');
+                window.location.href = 'index.html';
+            }
+        });
+
+        // My Orders Button functionality
+        myOrdersBtn.addEventListener('click', function() {
+            // Remove active class from all tabs
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Hide all sections
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show orders section
+            document.getElementById('orders').classList.add('active');
+            
+            // Update button state
+            myOrdersBtn.classList.add('active');
+            
+            // Refresh orders
+            renderOrders();
+        });
+
+        // Fetch menu items from localStorage and render them in the menu grid
+        function renderMenu() {
+            menuGrid.innerHTML = '';
+            const menuItems = JSON.parse(localStorage.getItem('menu')) || [];
+
+            menuItems.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="menu-item-content">
+                        <h3>${item.name}</h3>
+                        <p class="description">${item.description}</p>
+                        <div class="menu-item-footer">
+                            <span class="price">₱${item.price.toFixed(2)}</span>
+                            <button class="add-to-cart-btn" data-id="${item.name}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                menuGrid.appendChild(menuItem);
+            });
+        }
+
+        // Add item to cart
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showToast(`${item.name} added to cart!`);
+        }
+
+        // Update cart UI
+        function updateCart() {
+            // Save cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Update cart modal if open
+            if (cartModal.classList.contains('active')) {
+                renderCartItems();
+            }
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Render cart items in modal
+        function renderCartItems() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+                cartTotal.textContent = '₱0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">₱${item.price}</div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="quantity-btn minus" data-index="${index}">-</button>
+                        <span class="cart-item-quantity">${item.quantity}</span>
+                        <button class="quantity-btn plus" data-index="${index}">+</button>
+                        <button class="remove-item" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `₱${total.toFixed(2)}`;
+            
+            // Add event listeners to cart controls
+            document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    decreaseQuantity(index);
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    increaseQuantity(index);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    removeFromCart(index);
+                });
+            });
+        }
+
+        // Increase item quantity
+        function increaseQuantity(index) {
+            cart[index].quantity++;
+            updateCart();
+        }
+
+        // Decrease item quantity
+        function decreaseQuantity(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity--;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        // Remove item from cart
+        function removeFromCart(index) {
+            const itemName = cart[index].name;
+            cart.splice(index, 1);
+            updateCart();
+            showToast(`${itemName} removed from cart`);
+        }
+
+        // Render orders
+        function renderOrders() {
+            ordersContainer.innerHTML = '';
+            
+            if (orders.length === 0) {
+                ordersContainer.innerHTML = `
+                    <div class="no-orders">
+                        <i class="fas fa-shopping-bag" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <h3>No orders yet</h3>
+                        <p>Your orders will appear here once you place them.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort orders by date (newest first)
+            const sortedOrders = [...orders].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedOrders.forEach(order => {
+                const orderCard = document.createElement('div');
+                orderCard.className = 'order-card';
+                
+                let statusClass = '';
+                switch(order.status) {
+                    case 'Pending': statusClass = 'status-pending'; break;
+                    case 'Preparing': statusClass = 'status-preparing'; break;
+                    case 'Out for Delivery': statusClass = 'status-out-for-delivery'; break;
+                    case 'Delivered': statusClass = 'status-delivered'; break;
+                }
+                
+                orderCard.innerHTML = `
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">Order #${order.id}</div>
+                            <div class="order-date">${new Date(order.date).toLocaleDateString()}</div>
+                        </div>
+                        <div class="order-status ${statusClass}">${order.status}</div>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>${item.name} x ${item.quantity}</span>
+                                <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">
+                        <span>Total:</span>
+                        <span>₱${order.total.toFixed(2)}</span>
+                    </div>
+                    <div class="order-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Method:</span>
+                            <span class="detail-value">${order.paymentMethod}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Tracking Number:</span>
+                            <span class="detail-value">${order.trackingNumber}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Delivery Address:</span>
+                            <span class="detail-value">${order.address.fullName}, ${order.address.phoneNumber}<br>
+                            ${order.address.streetAddress}, ${order.address.barangay}<br>
+                            ${order.address.city}, ${order.address.province} ${order.address.zipCode}</span>
+                        </div>
+                        ${order.address.deliveryInstructions ? `
+                        <div class="detail-row">
+                            <span class="detail-label">Delivery Instructions:</span>
+                            <span class="detail-value">${order.address.deliveryInstructions}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <!-- NEW: Track Order and View Details Buttons -->
+                    <div class="order-actions">
+                        <button class="track-order-btn" data-order-id="${order.id}">
+                            <i class="fas fa-map-marker-alt"></i> Track Order
+                        </button>
+                        <button class="view-details-btn" data-order-id="${order.id}">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    </div>
+                `;
+                
+                ordersContainer.appendChild(orderCard);
+            });
+
+            // Add event listeners to track order buttons
+            document.querySelectorAll('.track-order-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.getAttribute('data-order-id');
+                    trackSpecificOrder(orderId);
+                });
+            });
+
+            // Add event listeners to view details buttons
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const orderId = this.getAttribute('data-order-id');
+                    viewOrderDetails(orderId);
+                });
+            });
+        }
+
+        // NEW: Track specific order function
+        function trackSpecificOrder(orderId) {
+            // Navigate to Track Order section
+            document.querySelector('.nav-tab[data-tab="track-order"]').click();
+            
+            // Set the order ID in the search field
+            orderSearch.value = orderId;
+            
+            // Trigger the search
+            searchOrderBtn.click();
+        }
+
+        // NEW: View order details function
+        function viewOrderDetails(orderId) {
+            // Navigate to My Orders section
+            myOrdersBtn.click();
+
+            // Highlight the specific order
+            const orderCards = document.querySelectorAll('.order-card');
+            orderCards.forEach(card => {
+                if (card.querySelector('.order-id').textContent.includes(orderId)) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.style.border = '2px solid #ff4500';
+                    card.style.boxShadow = '0 8px 25px rgba(255, 69, 0, 0.3)';
+                    setTimeout(() => {
+                        card.style.border = '';
+                        card.style.boxShadow = '';
+                    }, 3000);
+                }
+            });
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Tab navigation
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Update active tab
+                navTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Remove active class from My Orders button
+                myOrdersBtn.classList.remove('active');
+                
+                // Show target section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetTab) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Cart modal controls
+        cartButton.addEventListener('click', function() {
+            renderCartItems();
+            cartModal.classList.add('active');
+        });
+
+        closeCart.addEventListener('click', function() {
+            cartModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        cartModal.addEventListener('click', function(e) {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+            }
+        });
+
+        // Checkout functionality
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Add some items before checking out.');
+                return;
+            }
+            
+            // Close cart modal
+            cartModal.classList.remove('active');
+            
+            // Show address modal
+            showAddressModal();
+        });
+
+        // Show address modal
+        function showAddressModal() {
+            // Render order summary
+            renderAddressOrderSummary();
+            
+            // Reset form
+            addressForm.reset();
+            
+            // Show address modal
+            addressModal.classList.add('active');
+        }
+
+        // Render order summary in address modal
+        function renderAddressOrderSummary() {
+            addressOrderItems.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const summaryItem = document.createElement('div');
+                summaryItem.className = 'summary-item';
+                summaryItem.innerHTML = `
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>₱${itemTotal.toFixed(2)}</span>
+                `;
+                addressOrderItems.appendChild(summaryItem);
+            });
+            
+            addressOrderTotal.textContent = `₱${total.toFixed(2)}`;
+        }
+
+        // Close address modal
+        closeAddress.addEventListener('click', function() {
+            addressModal.classList.remove('active');
+        });
+
+        // Close address modal when clicking outside
+        addressModal.addEventListener('click', function(e) {
+            if (e.target === addressModal) {
+                addressModal.classList.remove('active');
+            }
+        });
+
+        // Continue to payment
+        continuePaymentBtn.addEventListener('click', function() {
+            // Validate address form
+            if (!validateAddressForm()) {
+                return;
+            }
+            
+            // Save address data
+            currentAddress = {
+                fullName: document.getElementById('fullName').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                streetAddress: document.getElementById('streetAddress').value,
+                barangay: document.getElementById('barangay').value,
+                city: document.getElementById('city').value,
+                province: document.getElementById('province').value,
+                zipCode: document.getElementById('zipCode').value,
+                deliveryInstructions: document.getElementById('deliveryInstructions').value
+            };
+            
+            // Close address modal
+            addressModal.classList.remove('active');
+            
+            // Show payment modal
+            showPaymentModal();
+        });
+
+        // Validate address form
+        function validateAddressForm() {
+            const requiredFields = [
+                'fullName', 'phoneNumber', 'streetAddress', 
+                'barangay', 'city', 'province', 'zipCode'
+            ];
+            
+            for (const fieldId of requiredFields) {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    alert(`Please fill in the ${field.previousElementSibling.textContent.replace('*', '').trim()} field`);
+                    field.focus();
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        // Show payment modal
+        function showPaymentModal() {
+            // Render order summary
+            renderPaymentOrderSummary();
+            
+            // Reset payment method selection
+            paymentMethods.forEach(method => method.classList.remove('selected'));
+            paymentForms.forEach(form => form.classList.remove('active'));
+            
+            // Show payment modal
+            paymentModal.classList.add('active');
+        }
+
+        // Render order summary in payment modal
+        function renderPaymentOrderSummary() {
+            paymentOrderItems.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const summaryItem = document.createElement('div');
+                summaryItem.className = 'summary-item';
+                summaryItem.innerHTML = `
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>₱${itemTotal.toFixed(2)}</span>
+                `;
+                paymentOrderItems.appendChild(summaryItem);
+            });
+            
+            paymentOrderTotal.textContent = `₱${total.toFixed(2)}`;
+        }
+
+        // Payment method selection
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', function() {
+                // Remove selected class from all methods
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                
+                // Add selected class to clicked method
+                this.classList.add('selected');
+                
+                // Get selected payment method
+                const selectedMethod = this.getAttribute('data-method');
+                
+                // Hide all payment forms
+                paymentForms.forEach(form => form.classList.remove('active'));
+                
+                // Show relevant payment form
+                if (selectedMethod !== 'cash') {
+                    document.getElementById(`${selectedMethod}Form`).classList.add('active');
+                }
+            });
+        });
+
+        // Close payment modal
+        closePayment.addEventListener('click', function() {
+            paymentModal.classList.remove('active');
+        });
+
+        // Close payment modal when clicking outside
+        paymentModal.addEventListener('click', function(e) {
+            if (e.target === paymentModal) {
+                paymentModal.classList.remove('active');
+            }
+        });
+
+        // Confirm payment
+        confirmPaymentBtn.addEventListener('click', function() {
+            const selectedMethod = document.querySelector('.payment-method.selected');
+            
+            if (!selectedMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            const paymentMethod = selectedMethod.getAttribute('data-method');
+            let paymentValid = true;
+            
+            // Validate payment details based on method
+            if (paymentMethod === 'card') {
+                const cardNumber = document.getElementById('cardNumber').value;
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('cardName').value;
+                
+                if (!cardNumber || !expiryDate || !cvv || !cardName) {
+                    paymentValid = false;
+                    alert('Please fill in all card details');
+                }
+            } else if (paymentMethod === 'gcash') {
+                const gcashNumber = document.getElementById('gcashNumber').value;
+                const gcashName = document.getElementById('gcashName').value;
+                
+                if (!gcashNumber || !gcashName) {
+                    paymentValid = false;
+                    alert('Please fill in all GCash details');
+                }
+            }
+            
+            if (paymentValid) {
+                processPayment(paymentMethod);
+            }
+        });
+
+        // Process payment and create order
+        function processPayment(paymentMethod) {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Generate tracking number
+            const trackingNumber = 'TRK' + Date.now().toString().substring(7);
+            
+            // Create new order
+            latestOrder = {
+                id: 'ORD' + Date.now(),
+                date: new Date().toISOString(),
+                items: [...cart],
+                total: total,
+                status: 'Pending',
+                paymentMethod: getPaymentMethodName(paymentMethod),
+                trackingNumber: trackingNumber,
+                address: {...currentAddress}
+            };
+            
+            // Add to orders
+            orders.push(latestOrder);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            
+            // Close payment modal
+            paymentModal.classList.remove('active');
+            
+            // Show success modal
+            showSuccessModal(latestOrder);
+        }
+
+        // Show success modal
+        function showSuccessModal(order) {
+            // Render order details in success modal
+            successOrderInfo.innerHTML = `
+                <div class="order-info-item">
+                    <span class="order-info-label">Order ID:</span>
+                    <span class="order-info-value">${order.id}</span>
+                </div>
+                <div class="order-info-item">
+                    <span class="order-info-label">Tracking Number:</span>
+                    <span class="order-info-value">${order.trackingNumber}</span>
+                </div>
+                <div class="order-info-item">
+                    <span class="order-info-label">Total Amount:</span>
+                    <span class="order-info-value">₱${order.total.toFixed(2)}</span>
+                </div>
+                <div class="order-info-item">
+                    <span class="order-info-label">Payment Method:</span>
+                    <span class="order-info-value">${order.paymentMethod}</span>
+                </div>
+                <div class="order-info-item">
+                    <span class="order-info-label">Delivery Address:</span>
+                    <span class="order-info-value">${order.address.streetAddress}, ${order.address.barangay}</span>
+                </div>
+            `;
+            
+            // Show success modal
+            successModal.classList.add('active');
+        }
+
+        // View Orders button in success modal
+        viewOrdersBtn.addEventListener('click', function() {
+            // Close success modal
+            successModal.classList.remove('active');
+            
+            // Navigate to My Orders section
+            myOrdersBtn.click();
+        });
+
+        // Continue Shopping button in success modal
+        continueShoppingBtn.addEventListener('click', function() {
+            // Close success modal
+            successModal.classList.remove('active');
+            
+            // Navigate to Menu section
+            document.querySelector('.nav-tab[data-tab="menu"]').click();
+        });
+
+        // Get payment method display name
+        function getPaymentMethodName(method) {
+            switch(method) {
+                case 'cash': return 'Cash on Delivery';
+                case 'card': return 'Credit/Debit Card';
+                case 'gcash': return 'GCash';
+                default: return 'Unknown';
+            }
+        }
+
+        // Track order functionality
+        searchOrderBtn.addEventListener('click', function() {
+            const orderId = orderSearch.value.trim();
+            
+            if (!orderId) {
+                alert('Please enter an order ID');
+                return;
+            }
+            
+            const order = orders.find(o => o.id === orderId);
+            
+            if (!order) {
+                trackingResult.innerHTML = `
+                    <div class="no-orders">
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <h3>Order not found</h3>
+                        <p>Please check your order ID and try again.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render tracking information
+            renderTrackingInfo(order);
+        });
+
+        // Render tracking information
+        function renderTrackingInfo(order) {
+            const steps = [
+                { 
+                    id: 'ordered', 
+                    title: 'Order Placed', 
+                    description: 'We have received your order',
+                    icon: 'fas fa-shopping-cart',
+                    completed: true
+                },
+                { 
+                    id: 'confirmed', 
+                    title: 'Order Confirmed', 
+                    description: 'Your order has been confirmed',
+                    icon: 'fas fa-check-circle',
+                    completed: order.status !== 'Pending'
+                },
+                { 
+                    id: 'preparing', 
+                    title: 'Preparing', 
+                    description: 'Our chefs are preparing your food',
+                    icon: 'fas fa-utensils',
+                    completed: order.status === 'Preparing' || order.status === 'Out for Delivery' || order.status === 'Delivered'
+                },
+                { 
+                    id: 'out-for-delivery', 
+                    title: 'Out for Delivery', 
+                    description: 'Your order is on the way',
+                    icon: 'fas fa-motorcycle',
+                    completed: order.status === 'Out for Delivery' || order.status === 'Delivered'
+                },
+                { 
+                    id: 'delivered', 
+                    title: 'Delivered', 
+                    description: 'Your order has been delivered',
+                    icon: 'fas fa-home',
+                    completed: order.status === 'Delivered'
+                }
+            ];
+
+            trackingResult.innerHTML = `
+                <div class="tracking-card">
+                    <div class="tracking-header">
+                        <div class="tracking-id">Order #${order.id}</div>
+                        <div class="tracking-status">Status: ${order.status}</div>
+                    </div>
+                    <div class="tracking-timeline">
+                        ${steps.map(step => `
+                            <div class="tracking-step ${step.completed ? 'completed' : ''}">
+                                <div class="step-icon">
+                                    <i class="${step.icon}"></i>
+                                </div>
+                                <div class="step-details">
+                                    <div class="step-title">${step.title}</div>
+                                    <div class="step-description">${step.description}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fetch menu items from localStorage and render them in the browse pizzas grid
+        function renderPizzas(filter = 'all', search = '') {
+            pizzaGrid.innerHTML = '';
+            const menuItems = JSON.parse(localStorage.getItem('menu')) || [];
+
+            const filteredItems = menuItems.filter(item => {
+                const itemCategory = item.category ? item.category.trim().toLowerCase() : 'all';
+                const matchesFilter = filter === 'all' || itemCategory === filter.toLowerCase();
+                const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            filteredItems.forEach(item => {
+                const pizzaCard = document.createElement('div');
+                pizzaCard.className = 'pizza-card';
+                pizzaCard.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="pizza-image">
+                    <div class="pizza-details">
+                        <h3>${item.name}</h3>
+                        <p>₱${item.price.toFixed(2)}</p>
+                        <button class="add-to-cart-btn" data-id="${item.name}">Add to Cart</button>
+                    </div>
+                `;
+                pizzaGrid.appendChild(pizzaCard);
+            });
+        }
+
+        // Update event listeners for filter and search
+        pizzaFilter.addEventListener('change', function() {
+            renderPizzas(this.value, pizzaSearch.value);
+        });
+
+        pizzaSearch.addEventListener('input', function() {
+            renderPizzas(pizzaFilter.value, this.value);
+        });
+
+        // Call renderPizzas on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPizzas('all', '');
+        });
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('activeUser');
+            alert('You have logged out successfully.');
+            window.location.href = 'index.html';
+        }
+
+        // Add test data for orders including the specific order you mentioned
+        if (orders.length === 0) {
+            orders = [
+                {
+                    id: 'ORD1761220960555',
+                    date: new Date().toISOString(),
+                    items: [
+                        { name: 'BBQ Chicken Pizza', quantity: 1, price: 379 }
+                    ],
+                    total: 379,
+                    status: 'Pending',
+                   
+                    paymentMethod: 'Cash on Delivery',
+                    trackingNumber: 'TRK960555',
+
+                    address: {
+                        fullName: 'Christian A. Agena',
+                        phoneNumber: '09763424924',
+                        streetAddress: 'Malimatoc  2 Mabini Batangas',
+                        barangay: 'Malimatoc2',
+                        city: 'Mabini',
+                        province: 'Batangas',
+                        zipCode: '4202',
+                        deliveryInstructions: ''
+                    }
+                },
+                {
+                    id: 'ORD12345',
+                    date: new Date().toISOString(),
+                    items: [
+                        { name: 'Margherita Pizza', quantity: 2, price: 299 },
+                        { name: 'Pepperoni Pizza', quantity: 1, price:  349 }
+                    ],
+                    total: 947,
+                    status: 'Pending',
+                    paymentMethod: 'Cash on Delivery',
+                    trackingNumber: 'TRK12345',
+                    address: {
+                        fullName: 'John Doe',
+                        phoneNumber: '09123456789',
+                        streetAddress: '123 Main St',
+                        barangay: 'Barangay Uno',
+
+                        city: 'Metro City',
+                        province: 'Metro Province',
+                                               zipCode: '1234',
+
+                        deliveryInstructions: 'Leave at the front door.'
+                    }
+                }
+            ];
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+
+        // Call renderOrders to display the test data
+        renderOrders();
+    </script>
+</body>
+</html>

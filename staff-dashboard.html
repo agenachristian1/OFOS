@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Pizza Online</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Updated General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(to right, #ff4500, #ff6347);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo i {
+            margin-right: 12px;
+        }
+
+        header .actions button {
+            background: none;
+            border: 2px solid white;
+            color: white;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        header .actions button:hover {
+            background: white;
+            color: #ff4500;
+        }
+
+        .orders {
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 30px auto;
+            max-width: 1200px;
+        }
+
+        .orders h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #ff4500;
+        }
+
+        .order-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .order-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .order-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-item h3 {
+            margin: 0 0 10px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .order-item p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .order-item .status {
+            font-weight: bold;
+            margin: 10px 0;
+            color: #ff4500;
+        }
+
+        .order-item button {
+            background: linear-gradient(to right, #ff4500, #ff6347);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .order-item button:hover {
+            background: linear-gradient(to right, #e03e00, #ff4500);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: #ff4500;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-pizza-slice"></i>
+            <span>Pizza Online</span>
+        </div>
+        <div class="actions">
+            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+
+    <!-- Orders Section -->
+    <section class="orders">
+        <h2>Manage Orders</h2>
+        <div class="order-list" id="orderList">
+            <!-- Orders will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Pizza Online. All rights reserved. <a href="#">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // Load Orders
+        const orders = JSON.parse(localStorage.getItem('orders')) || [];
+        const orderList = document.getElementById('orderList');
+
+        function renderOrders() {
+            orderList.innerHTML = '';
+            orders.forEach(order => {
+                const item = document.createElement('div');
+                item.className = 'order-item';
+                item.innerHTML = `
+                    <h3>Order ID: ${order.id}</h3>
+                    <p>Customer: ${order.address.fullName}</p>
+                    <p>Items: ${order.items.map(item => `${item.name} x ${item.quantity}`).join(', ')}</p>
+                    <p>Total: ₱${order.total.toFixed(2)}</p>
+                    <p>Phone: ${order.address.phoneNumber}</p>
+                    <p>Address: ${order.address.streetAddress}, ${order.address.barangay}, ${order.address.city}</p>
+                    <p class="status">Status: ${order.status}</p>
+                    <select id="status-${order.id}" style="padding: 8px; margin-bottom: 10px; width: 100%;">
+                        <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="Order Confirmed" ${order.status === 'Order Confirmed' ? 'selected' : ''}>Order Confirmed</option>
+                        <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                        <option value="Out for Delivery" ${order.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                        <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                    <button onclick="updateOrderStatus('${order.id}')">Update Status</button>
+                `;
+                orderList.appendChild(item);
+            });
+        }
+
+        // Update Order Status
+        function updateOrderStatus(orderId) {
+            const newStatus = document.getElementById(`status-${orderId}`).value;
+            
+            if (confirm(`Are you sure you want to update order ${orderId} status to "${newStatus}"?`)) {
+                const orderIndex = orders.findIndex(o => o.id === orderId);
+                if (orderIndex !== -1) {
+                    orders[orderIndex].status = newStatus;
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                    alert('Order status updated successfully!');
+                    renderOrders();
+                } else {
+                    alert('Order not found.');
+                }
+            }
+        }
+
+        // Logout Function
+        function logout() {
+            localStorage.removeItem('activeUser');
+            alert('You have logged out successfully.');
+            window.location.href = 'index.html';
+        }
+
+        // Remove the specific sample order for 'John Doe' in Manage Orders
+        const updatedOrders = orders.filter(order => !(order.address.fullName === 'John Doe' && order.total === 947.00));
+        localStorage.setItem('orders', JSON.stringify(updatedOrders)); // Update localStorage to reflect the removal
+        renderOrders(); // Re-render the orders to update the UI
+
+        // Initial render
+        renderOrders();
+    </script>
+</body>
+</html>
